@@ -1,55 +1,54 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ivory: #FAF6F0;
-  --color-almond: #F2EAE0;
-  --color-sand: #E6D9C9;
-  --color-sindoor: #7A1E2C;
-  --color-sindoor-dark: #5C1420;
-  --color-marigold: #C4923E;
-  --color-marigold-light: #DFBA73;
-  --color-ink: #231C1A;
-  --color-muted: #5F534E;
-  --color-sage: #2C5E44;
+  --color-parchment: #F5EFE6;
+  --color-parchment-deep: #ECE3D5;
+  --color-obsidian: #181311;
+  --color-obsidian-soft: #241D1A;
+  --color-kumkum: #8C1D24;
+  --color-kumkum-deep: #6B1319;
+  --color-brass: #B5893D;
+  --color-brass-pale: #D8B979;
+  --color-hairline: #D8CBB8;
+  --color-hairline-dark: #332A26;
+  --color-ink: #1C1614;
+  --color-stone: #5E524B;
 
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-instrument), Georgia, serif;
+  --font-editorial: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-devanagari: var(--font-tiro), Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #FAF6F0;
-  color: #231C1A;
+  background-color: #F5EFE6;
+  color: #1C1614;
 }
 
 body {
-  background-color: #FAF6F0;
-  color: #231C1A;
-  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  background-color: #F5EFE6;
+  color: #1C1614;
+  font-family: var(--font-hanken), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* Hide scrollbar for touch-swipe horizontal rails on mobile */
+/* Tactile unbleached cotton paper grain overlay */
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Subtle ceremonial ornament divider */
-.sacred-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-}
-.sacred-divider::before,
-.sacred-divider::after {
-  content: "";
-  height: 1px;
-  width: 3rem;
-  background: linear-gradient(90deg, transparent, #C4923E, transparent);
 }

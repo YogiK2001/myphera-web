@@ -1,66 +1,85 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Instrument_Serif,
+  Newsreader,
+  Hanken_Grotesk,
+  Tiro_Devanagari_Sanskrit,
+} from "next/font/google";
 import "./globals.css";
 import { FAQS, SITE_CONFIG } from "@/data/content";
 
-const cormorant = Cormorant_Garamond({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+const hankenGrotesk = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-hanken",
+  display: "swap",
+});
+
+const tiroDevanagari = Tiro_Devanagari_Sanskrit({
+  subsets: ["devanagari", "latin"],
+  weight: ["400"],
+  variable: "--font-tiro",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FAF6F0",
+  themeColor: "#181311",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://myphera.in"),
-  title: "MyPhera by Dr. Reeta Maheshwari | Female Wedding Priest & Certified Purohita",
+  title: "MyPhera — Dr. Reeta Maheshwari | Certified Purohita & Vedic Weddings",
   description:
-    "Conducting meaningful, inclusive Vedic Vivah Sanskar and Pheras rooted in tradition. Led by Dr. Reeta Maheshwari — MBBS, MD Doctor & Certified Purohita. Available across Delhi NCR, Mumbai & Destination Weddings.",
+    "Meaningful Vedic Vivah Sanskar and Pheras explained with clarity and grace. Officiated by Dr. Reeta Maheshwari — MBBS, MD Doctor & Certified Purohita.",
   keywords: [
     "MyPhera",
     "Dr. Reeta Maheshwari",
     "Female Wedding Priest India",
-    "Female Purohita Delhi",
+    "Certified Purohita Delhi",
     "Female Pandit Mumbai",
     "Vivah Sanskar",
-    "Modern Hindu Wedding Pheras",
-    "Explained Vedic Wedding",
+    "Explained Vedic Pheras",
   ],
   openGraph: {
-    title: "MyPhera by Dr. Reeta Maheshwari — Meaningful Vedic Pheras",
+    title: "MyPhera — Dr. Reeta Maheshwari, MBBS, MD · Certified Purohita",
     description:
-      "MBBS, MD Doctor & Certified Purohita conducting heartfelt, explained Hindu wedding ceremonies rooted in tradition.",
+      "Pheras you will actually remember. Authentic Vedic rituals explained in Hindi and English for modern Indian families.",
     type: "website",
     locale: "en_IN",
     siteName: "MyPhera",
     images: [
       {
-        url: "/images/hero-tivoli.jpg",
+        url: "/images/ceremony-booklet.jpg",
         width: 1080,
-        height: 1382,
-        alt: "Dr. Reeta Maheshwari officiating a Vivah Sanskar ceremony under floral garlands",
+        height: 810,
+        alt: "Dr. Reeta Maheshwari guiding a couple through their sacred wedding vows beside the Agni",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MyPhera by Dr. Reeta Maheshwari | Certified Purohita",
+    title: "MyPhera — Dr. Reeta Maheshwari | Certified Purohita",
     description:
-      "Meaningful, explained Vedic Pheras rooted in tradition — by MBBS, MD Doctor & Certified Purohita Dr. Reeta Maheshwari.",
-    images: ["/images/hero-tivoli.jpg"],
+      "Meaningful Vedic Pheras rooted in tradition — by MBBS, MD Doctor & Certified Purohita Dr. Reeta Maheshwari.",
+    images: ["/images/ceremony-booklet.jpg"],
   },
 };
 
@@ -78,15 +97,15 @@ export default function RootLayout({
         alternateName: ["Dr. Purohita Reeta Maheshwari", "MyPhera"],
         jobTitle: "Certified Purohita & Hindu Wedding Officiant (MBBS, MD)",
         description:
-          "MBBS, MD Doctor and Certified Purohita conducting meaningful, articulated Vivah Sanskar and Vedic Pheras across India.",
+          "MBBS, MD Doctor and Certified Purohita conducting meaningful, explained Vedic Vivah Sanskar ceremonies across India.",
         sameAs: [SITE_CONFIG.instagramUrl],
       },
       {
         "@type": "LocalBusiness",
         name: "MyPhera by Dr. Reeta Maheshwari",
         description:
-          "Meaningful, inclusive Vedic Hindu wedding ceremonies (Vivah Sanskar & Pheras) explained clearly in Hindi and English.",
-        areaServed: ["Delhi NCR", "Mumbai", "Igatpuri", "India", "Destination Weddings"],
+          "Vedic Hindu wedding ceremonies (Vivah Sanskar & Saptapadi) explained clearly in Hindi, English, and Sanskrit.",
+        areaServed: ["Delhi NCR", "Mumbai", "Igatpuri", "Destination Weddings India"],
         sameAs: [SITE_CONFIG.instagramUrl],
       },
       {
@@ -106,9 +125,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} scroll-smooth antialiased`}
+      className={`${instrumentSerif.variable} ${newsreader.variable} ${hankenGrotesk.variable} ${tiroDevanagari.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-ivory text-ink selection:bg-sindoor/15 selection:text-sindoor">
+      <body className="paper-grain min-h-screen bg-parchment text-ink selection:bg-kumkum/15 selection:text-kumkum">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

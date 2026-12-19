@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { MessageCircle, CheckCircle2, Copy, Check } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import { SITE_CONFIG } from "@/data/content";
 
@@ -9,237 +9,227 @@ export default function InquiryForm() {
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [city, setCity] = useState("");
-  const [ceremonyType, setCeremonyType] = useState("Vivah Sanskar & Pheras");
+  const [ceremony, setCeremony] = useState("Vivah Sanskar & Pheras");
   const [notes, setNotes] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const buildMessage = () => {
-    const formattedDate = date || "Flexible / TBD";
-    const formattedCity = city.trim() || "To be decided";
     const lines = [
-      `Namaste Dr. Reeta ji 🙏`,
-      `We would love to check your availability for our upcoming ceremony via MyPhera.`,
+      `Namaste Dr. Reeta ji,`,
+      `We found MyPhera and would love to inquire about your availability for our wedding ceremony.`,
       ``,
-      `• Name: ${name.trim()}`,
-      `• Ceremony: ${ceremonyType}`,
-      `• Wedding Date: ${formattedDate}`,
-      `• City / Venue: ${formattedCity}`,
+      `Name: ${name.trim()}`,
+      `Ceremony: ${ceremony}`,
+      `Date: ${date || "Flexible / TBD"}`,
+      `City / Venue: ${city.trim() || "To be finalized"}`,
     ];
-    if (notes.trim()) {
-      lines.push(`• Note: ${notes.trim()}`);
-    }
-    lines.push(``, `Looking forward to connecting with you.`);
+    if (notes.trim()) lines.push(`Notes: ${notes.trim()}`);
+    lines.push(``, `Warm regards.`);
     return lines.join("\n");
   };
+
+  const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    buildMessage()
+  )}`;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    setSubmitted(true);
-    const url = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-      buildMessage()
-    )}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    setReady(true);
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
-  const handleCopy = async () => {
+  const copyMessage = async () => {
     try {
       await navigator.clipboard.writeText(buildMessage());
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      setTimeout(() => setCopied(false), 2400);
     } catch {
-      // ignore clipboard restrictions
+      // ignore
     }
   };
 
-  return (
-    <div className="rounded-3xl border border-marigold/35 bg-white p-6 shadow-[0_18px_50px_rgba(35,28,26,0.08)] sm:p-8 lg:p-10">
-      {submitted ? (
-        <div className="py-4 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage/10 text-sage">
-            <CheckCircle2 className="h-7 w-7" />
-          </div>
-          <h3 className="mt-4 font-serif text-3xl font-semibold text-ink">
-            Inquiry Ready on WhatsApp
-          </h3>
-          <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-muted">
-            Your wedding details have been formatted for{" "}
-            <strong className="text-ink">{SITE_CONFIG.founderName}</strong>. If
-            WhatsApp didn&apos;t open automatically, tap below or copy your message
-            to send via Instagram DM.
-          </p>
+  if (ready) {
+    return (
+      <div className="border border-hairline bg-parchment p-7 sm:p-10">
+        <p className="font-devanagari text-base text-brass">शुभमस्तु</p>
+        <h3 className="mt-2 font-display text-4xl leading-none text-ink">
+          Your Note Is Prepared
+        </h3>
+        <p className="mt-3 font-editorial text-base leading-relaxed text-stone">
+          Your wedding details have been formatted for{" "}
+          <span className="text-ink">{SITE_CONFIG.founderName}</span>. Continue
+          in WhatsApp or copy the note below to share on Instagram.
+        </p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <a
-              href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-                buildMessage()
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-sage px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:opacity-95"
-            >
-              <MessageCircle className="h-4 w-4" />
-              Open WhatsApp Message
-            </a>
-
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-sand bg-ivory px-5 py-3.5 text-sm font-semibold text-ink hover:bg-almond"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4 text-sage" />
-                  Copied Details
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4" />
-                  Copy Message
-                </>
-              )}
-            </button>
-          </div>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-kumkum px-6 py-3.5 text-xs font-medium tracking-[0.16em] uppercase text-parchment transition-colors hover:bg-kumkum-deep"
+          >
+            <span>Open WhatsApp</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
 
           <button
             type="button"
-            onClick={() => setSubmitted(false)}
-            className="mt-5 text-xs font-medium text-muted underline underline-offset-4 hover:text-sindoor"
+            onClick={copyMessage}
+            className="inline-flex items-center justify-center gap-2 border border-hairline px-5 py-3.5 text-xs font-medium tracking-[0.16em] uppercase text-ink transition-colors hover:border-ink"
           >
-            Edit inquiry details
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-kumkum" />
+                <span>Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                <span>Copy Note</span>
+              </>
+            )}
           </button>
         </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="mb-2">
-            <span className="text-xs font-semibold tracking-[0.16em] uppercase text-marigold">
-              Check Availability
-            </span>
-            <h3 className="mt-1 font-serif text-3xl font-semibold text-ink sm:text-[34px]">
-              Reserve Your Sacred Date
-            </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted sm:text-[15px]">
-              Share a few details below — your inquiry opens directly in WhatsApp
-              for a personal response from Dr. Reeta Maheshwari.
-            </p>
-          </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="name"
-                className="mb-1.5 block text-xs font-semibold tracking-wide uppercase text-ink/80"
-              >
-                Your Name *
-              </label>
-              <input
-                id="name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g., Ananya & Kabir"
-                className="w-full rounded-xl border border-sand bg-ivory/60 px-4 py-3 text-[15px] text-ink placeholder:text-muted/60 focus:border-sindoor focus:bg-white focus:outline-none"
-              />
-            </div>
+        <button
+          type="button"
+          onClick={() => setReady(false)}
+          className="mt-6 text-xs tracking-[0.14em] uppercase text-stone underline underline-offset-4 hover:text-kumkum"
+        >
+          Edit Details
+        </button>
+      </div>
+    );
+  }
 
-            <div>
-              <label
-                htmlFor="date"
-                className="mb-1.5 block text-xs font-semibold tracking-wide uppercase text-ink/80"
-              >
-                Wedding Date
-              </label>
-              <input
-                id="date"
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-xl border border-sand bg-ivory/60 px-4 py-3 text-[15px] text-ink focus:border-sindoor focus:bg-white focus:outline-none"
-              />
-            </div>
-          </div>
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="border border-hairline bg-parchment p-6 text-ink sm:p-10"
+    >
+      <div className="flex items-baseline justify-between border-b border-hairline pb-4">
+        <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-stone">
+          Wedding Inquiry · Patrika
+        </span>
+        <span className="font-devanagari text-sm text-brass">निमंत्रण</span>
+      </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="city"
-                className="mb-1.5 block text-xs font-semibold tracking-wide uppercase text-ink/80"
-              >
-                City / Wedding Venue *
-              </label>
-              <input
-                id="city"
-                type="text"
-                required
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder="e.g., New Delhi / Udaipur / Mumbai"
-                className="w-full rounded-xl border border-sand bg-ivory/60 px-4 py-3 text-[15px] text-ink placeholder:text-muted/60 focus:border-sindoor focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="ceremony"
-                className="mb-1.5 block text-xs font-semibold tracking-wide uppercase text-ink/80"
-              >
-                Ceremony Type
-              </label>
-              <select
-                id="ceremony"
-                value={ceremonyType}
-                onChange={(e) => setCeremonyType(e.target.value)}
-                className="w-full rounded-xl border border-sand bg-ivory/60 px-4 py-3 text-[15px] text-ink focus:border-sindoor focus:bg-white focus:outline-none"
-              >
-                <option>Vivah Sanskar &amp; Pheras</option>
-                <option>Inter-Regional / Fusion Wedding</option>
-                <option>Destination Wedding Ceremony</option>
-                <option>Engagement / Other Sanskar</option>
-              </select>
-            </div>
+      <div className="mt-7 space-y-6">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="couple-name"
+              className="block text-[11px] font-medium tracking-[0.18em] uppercase text-stone"
+            >
+              Couple / Family Name *
+            </label>
+            <input
+              id="couple-name"
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g., Meera & Rohan"
+              className="mt-2 w-full border-b border-hairline bg-transparent pb-2.5 font-editorial text-lg text-ink placeholder:text-stone/45 focus:border-kumkum focus:outline-none"
+            />
           </div>
 
           <div>
             <label
-              htmlFor="notes"
-              className="mb-1.5 block text-xs font-semibold tracking-wide uppercase text-ink/80"
+              htmlFor="wedding-date"
+              className="block text-[11px] font-medium tracking-[0.18em] uppercase text-stone"
             >
-              Anything special you&apos;d like us to know? (Optional)
+              Ceremony Date
             </label>
-            <textarea
-              id="notes"
-              rows={3}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="e.g., Daytime pheras, English + Hindi explanations, approx. guest count..."
-              className="w-full resize-none rounded-xl border border-sand bg-ivory/60 px-4 py-3 text-[15px] text-ink placeholder:text-muted/60 focus:border-sindoor focus:bg-white focus:outline-none"
+            <input
+              id="wedding-date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="mt-2 w-full border-b border-hairline bg-transparent pb-2.5 font-editorial text-lg text-ink focus:border-kumkum focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="wedding-city"
+              className="block text-[11px] font-medium tracking-[0.18em] uppercase text-stone"
+            >
+              City or Venue *
+            </label>
+            <input
+              id="wedding-city"
+              type="text"
+              required
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              placeholder="New Delhi / Mumbai / Udaipur"
+              className="mt-2 w-full border-b border-hairline bg-transparent pb-2.5 font-editorial text-lg text-ink placeholder:text-stone/45 focus:border-kumkum focus:outline-none"
             />
           </div>
 
-          <button
-            type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-sindoor px-6 py-4 text-sm font-semibold tracking-wide text-ivory shadow-md transition-all hover:bg-sindoor-dark active:scale-[0.99] sm:text-[15px]"
-          >
-            <MessageCircle className="h-4 w-4" />
-            Check Availability on WhatsApp
-          </button>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-muted">
-            <span>Prefer Instagram?</span>
-            <a
-              href={SITE_CONFIG.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-sindoor hover:underline"
+          <div>
+            <label
+              htmlFor="ceremony-kind"
+              className="block text-[11px] font-medium tracking-[0.18em] uppercase text-stone"
             >
-              <InstagramIcon className="h-3.5 w-3.5" />
-              Message {SITE_CONFIG.instagramHandle}
-            </a>
+              Ceremony
+            </label>
+            <select
+              id="ceremony-kind"
+              value={ceremony}
+              onChange={(e) => setCeremony(e.target.value)}
+              className="mt-2 w-full border-b border-hairline bg-transparent pb-2.5 font-editorial text-lg text-ink focus:border-kumkum focus:outline-none"
+            >
+              <option>Vivah Sanskar &amp; Pheras</option>
+              <option>Inter-Regional / Modern Wedding</option>
+              <option>Destination Wedding</option>
+              <option>Engagement / Family Sanskar</option>
+            </select>
           </div>
-        </form>
-      )}
-    </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="ceremony-notes"
+            className="block text-[11px] font-medium tracking-[0.18em] uppercase text-stone"
+          >
+            A Brief Note (Optional)
+          </label>
+          <textarea
+            id="ceremony-notes"
+            rows={2}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Daytime pheras, language preference, or traditions you'd love to honor..."
+            className="mt-2 w-full resize-none border-b border-hairline bg-transparent pb-2 font-editorial text-lg text-ink placeholder:text-stone/45 focus:border-kumkum focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <button
+          type="submit"
+          className="inline-flex items-center justify-center gap-2 bg-kumkum px-7 py-4 text-xs font-medium tracking-[0.18em] uppercase text-parchment transition-colors hover:bg-kumkum-deep active:scale-[0.99]"
+        >
+          <span>Send Inquiry via WhatsApp</span>
+          <ArrowUpRight className="h-4 w-4" />
+        </button>
+
+        <a
+          href={SITE_CONFIG.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-1.5 text-xs font-medium tracking-[0.12em] uppercase text-stone hover:text-kumkum"
+        >
+          <InstagramIcon className="h-3.5 w-3.5" />
+          <span>Or DM {SITE_CONFIG.instagramHandle}</span>
+        </a>
+      </div>
+    </form>
   );
 }
